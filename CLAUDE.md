@@ -9,10 +9,13 @@ treino A/B/C, check-in e progresso.
 - Deploy na Vercel; PWA com vite-plugin-pwa; testes com Vitest
 
 ## Como trabalhar comigo
-- Estou aprendendo: explique cada passo e o porquê ANTES de mudar arquivos.
+- Não sou forte em código. Você escreve o código; eu testo e aprovo.
+- Antes de cada mudança, explique em português simples o que vai fazer e por quê, sem jargão.
+- Depois de cada mudança, me diga exatamente como testar no navegador.
 - Mudanças pequenas: uma tela ou uma função por vez.
 - Nunca coloque chaves secretas no código; use .env.local.
-- Rode `npx vitest` antes de dizer que terminou.
+- Rode os testes antes de dizer que terminou.
+- Depois faça commit e push.
 
 ## Regras do domínio
 - Meta do dia = base + % das calorias do exercício (src/regras/metaDoDia.ts).
