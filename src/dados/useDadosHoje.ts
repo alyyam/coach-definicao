@@ -9,7 +9,8 @@ export type DadosHoje = {
   config: ConfigPlano
   /** Calorias do exercício no check-in de hoje; 0 se ainda não houver check-in. */
   exercicioKcal: number
-  proximo: { treino: Treino; numExercicios: number }
+  /** `nome` vem da tabela treinos; null se ainda não foi cadastrado. */
+  proximo: { treino: Treino; nome: string | null; numExercicios: number }
 }
 
 export type EstadoHoje =
@@ -51,13 +52,23 @@ async function buscarDadosHoje(userId: string): Promise<EstadoHoje> {
 
   const treino = proximoTreino((ultimaSerie.data?.treino as Treino | undefined) ?? null)
 
-  // Só conta as linhas do programa desse treino, sem baixá-las.
-  const programa = await supabase
-    .from('programa')
-    .select('id', { count: 'exact', head: true })
-    .eq('user_id', userId)
-    .eq('treino', treino)
-  if (programa.error) return { estado: 'erro', mensagem: programa.error.message }
+  // Nome do treino e número de exercícios: também saem juntos.
+  const [nomeDoTreino, programa] = await Promise.all([
+    supabase
+      .from('treinos')
+      .select('nome')
+      .eq('user_id', userId)
+      .eq('treino', treino)
+      .maybeSingle(),
+    // Só conta as linhas do programa desse treino, sem baixá-las.
+    supabase
+      .from('programa')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId)
+      .eq('treino', treino),
+  ])
+  const erro2 = nomeDoTreino.error ?? programa.error
+  if (erro2) return { estado: 'erro', mensagem: erro2.message }
 
   const c = configuracao.data
   return {
@@ -72,7 +83,11 @@ async function buscarDadosHoje(userId: string): Promise<EstadoHoje> {
         gorduraG: Number(c.gordura_g),
       },
       exercicioKcal: Number(checkin.data?.gasto_exercicio_kcal ?? 0),
-      proximo: { treino, numExercicios: programa.count ?? 0 },
+      proximo: {
+        treino,
+        nome: nomeDoTreino.data?.nome ?? null,
+        numExercicios: programa.count ?? 0,
+      },
     },
   }
 }

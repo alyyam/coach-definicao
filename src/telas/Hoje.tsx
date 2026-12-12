@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useDadosHoje, type DadosHoje } from '../dados/useDadosHoje'
+import { rotuloDaFase } from '../regras/fases'
 import { explicarMeta, metaDoDia } from '../regras/metaDoDia'
 import { dataPorExtenso } from '../util/datas'
 
@@ -24,7 +25,7 @@ export function Hoje({ userId }: { userId: string }) {
         </div>
         {hoje.estado === 'pronto' && (
           <span className="rounded-full border border-borda-forte bg-elevado px-3 py-1.5 text-[13px] font-semibold text-destaque">
-            Fase {hoje.dados.fase}
+            {rotuloDaFase(hoje.dados.fase)}
           </span>
         )}
       </header>
@@ -81,7 +82,7 @@ function Aviso({ titulo, children }: { titulo: string; children: ReactNode }) {
 function Conteudo({ dados }: { dados: DadosHoje }) {
   const meta = metaDoDia(dados.config, dados.exercicioKcal)
   const porcoes = Math.round(meta.proteinaG / PORCAO_PROTEINA_G)
-  const { treino, numExercicios } = dados.proximo
+  const { treino, nome, numExercicios } = dados.proximo
 
   return (
     <>
@@ -127,6 +128,7 @@ function Conteudo({ dados }: { dados: DadosHoje }) {
         <div>
           <h2 id="treino-titulo" className="text-lg font-bold">
             Treino {treino}
+            {nome && ` · ${nome}`}
           </h2>
           <p className="mt-0.5 text-sm text-secundario">
             {numExercicios === 0
