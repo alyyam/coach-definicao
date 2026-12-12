@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Progresso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1116}
+a{color:#C5F158}a:hover{color:#DDF79A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0E1116; color: #F2F4F7; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <main style="flex: 1; padding: 20px 18px 12px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+    <header>
+      <p style="margin: 0; font-size: 14px; color: #A3ABB8">Fase 1 · semana 4 de 6</p>
+      <h1 style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1">Progresso</h1>
+    </header>
+
+    <div role="group" aria-label="Período" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #161B22; border: 1px solid #232B36">
+      <button type="button" aria-pressed="true" style="min-height: 40px; border-radius: 10px; border: 0; background: #2A3340; color: #F2F4F7; font-weight: 600; font-size: 14px; font-family: Inter, sans-serif; cursor: pointer">4 semanas</button>
+      <button type="button" aria-pressed="false" style="min-height: 40px; border-radius: 10px; border: 0; background: transparent; color: #A3ABB8; font-weight: 500; font-size: 14px; font-family: Inter, sans-serif; cursor: pointer">12 semanas</button>
+    </div>
+
+    <section aria-labelledby="peso-t" style="background: #161B22; border: 1px solid #232B36; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end">
+        <div>
+          <h2 id="peso-t" style="margin: 0; font-size: 14px; font-weight: 600; color: #A3ABB8">Peso · tendência</h2>
+          <p style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">74,4 kg</p>
+        </div>
+        <p style="margin: 0; font-size: 14px; font-weight: 600; color: #C5F158">−1,2 kg em 4 sem</p>
+      </div>
+      <svg role="img" aria-label="Peso diário entre 74,3 e 75,9 kg nas últimas 4 semanas; tendência caiu de 75,6 para 74,4 kg." viewBox="0 0 322 150" style="width: 100%; height: auto; display: block">
+        <path d="M0 20.8 H322 M0 75 H322 M0 129.2 H322" stroke="#232B36" stroke-width="1" fill="none"></path>
+        <g fill="#5B6574"><circle cx="8.0" cy="52.4" r="2.5"></circle><circle cx="19.3" cy="43.2" r="2.5"></circle><circle cx="30.7" cy="52.2" r="2.5"></circle><circle cx="42.0" cy="45.8" r="2.5"></circle><circle cx="53.3" cy="47.4" r="2.5"></circle><circle cx="64.7" cy="71.0" r="2.5"></circle><circle cx="76.0" cy="75.4" r="2.5"></circle><circle cx="87.3" cy="46.6" r="2.5"></circle><circle cx="98.7" cy="70.9" r="2.5"></circle><circle cx="110.0" cy="74.2" r="2.5"></circle><circle cx="121.3" cy="47.8" r="2.5"></circle><circle cx="132.7" cy="70.1" r="2.5"></circle><circle cx="144.0" cy="58.6" r="2.5"></circle><circle cx="155.3" cy="74.7" r="2.5"></circle><circle cx="166.7" cy="70.9" r="2.5"></circle><circle cx="178.0" cy="91.9" r="2.5"></circle><circle cx="189.3" cy="75.9" r="2.5"></circle><circle cx="200.7" cy="69.5" r="2.5"></circle><circle cx="212.0" cy="85.0" r="2.5"></circle><circle cx="223.3" cy="79.1" r="2.5"></circle><circle cx="234.7" cy="84.1" r="2.5"></circle><circle cx="246.0" cy="109.6" r="2.5"></circle><circle cx="257.3" cy="85.7" r="2.5"></circle><circle cx="268.7" cy="94.4" r="2.5"></circle><circle cx="280.0" cy="107.8" r="2.5"></circle><circle cx="291.3" cy="120.5" r="2.5"></circle><circle cx="302.7" cy="91.2" r="2.5"></circle><circle cx="314.0" cy="108.5" r="2.5"></circle></g>
+        <path d="M8.0 42.5 L64.7 54.5 L121.3 66.6 L178.0 78.6 L234.7 90.6 L291.3 102.7 L314.0 107.5" stroke="#C5F158" stroke-width="3" fill="none" stroke-linecap="round"></path>
+        <g fill="#A3ABB8" font-size="11" font-family="Inter, sans-serif" text-anchor="end"><text x="320" y="16">76</text><text x="320" y="70">75</text><text x="320" y="124">74 kg</text></g>
+      </svg>
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #A3ABB8">
+        <span style="display: flex; gap: 12px"><span>● pesagem diária</span><span style="color: #C5F158">━ tendência</span></span>
+        <a href="#" style="font-size: 14px; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center">Ver tabela</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="ajuste-t" style="background: #161B22; border: 1px solid #232B36; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h2 id="ajuste-t" style="margin: 0; font-size: 16px; font-weight: 700">Ajuste da semana</h2>
+        <span style="font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #C5F158; color: #0E1116">Manter</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #C9CFD8">Perdendo 0,3 kg por semana, dentro da meta de 0,3–0,5. A base continua em 2.000 kcal.</p>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <section aria-labelledby="cint-t" style="background: #161B22; border: 1px solid #232B36; border-radius: 20px; padding: 14px 16px">
+        <h2 id="cint-t" style="margin: 0; font-size: 13px; font-weight: 600; color: #A3ABB8">Cintura</h2>
+        <p style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">−1,5 cm</p>
+        <p style="margin: 2px 0 0; font-size: 12px; color: #A3ABB8">em 4 semanas</p>
+      </section>
+      <section aria-labelledby="forca-t" style="background: #161B22; border: 1px solid #232B36; border-radius: 20px; padding: 14px 16px">
+        <h2 id="forca-t" style="margin: 0; font-size: 13px; font-weight: 600; color: #A3ABB8">Força · supino</h2>
+        <p style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">+2,5 kg</p>
+        <p style="margin: 2px 0 0; font-size: 12px; color: #A3ABB8">60 → 62,5 kg</p>
+      </section>
+    </div>
+  </main>
+
+  <nav aria-label="Principal" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 8px 22px; border-top: 1px solid #232B36; background: #11151B">
+    <a href="Hoje.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; text-decoration: none; color: #A3ABB8; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Hoje</a>
+    <a href="Treino.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; text-decoration: none; color: #A3ABB8; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"></path></svg>Treino</a>
+    <a href="Cardapio.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; text-decoration: none; color: #A3ABB8; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3.5 3.5-3.5 7v3H17"></path></svg>Dieta</a>
+    <a href="Checkin.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; text-decoration: none; color: #A3ABB8; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 13l2 2 4-4"></path></svg>Check-in</a>
+    <a href="Progresso.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; text-decoration: none; color: #C5F158; font-size: 12px; font-weight: 600">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8"></path></svg>Progresso</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

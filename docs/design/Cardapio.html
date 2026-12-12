@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cardápio de hoje</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1116}
+a{color:#C5F158}a:hover{color:#DDF79A}
+</style>
+</helmet>
+<div style="width: 390px; height: 1060px; box-sizing: border-box; background: #0E1116; color: #F2F4F7; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <main style="flex: 1; padding: 20px 18px 12px; display: flex; flex-direction: column; gap: 12px">
+    <header>
+      <p style="margin: 0; font-size: 14px; color: #A3ABB8">Dia de treino + corrida · 2.790 kcal</p>
+      <h1 style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1">Cardápio de hoje</h1>
+    </header>
+
+    <section aria-labelledby="feito-t" style="background: #161B22; border: 1px solid #232B36; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 id="feito-t" style="margin: 0; font-size: 16px; font-weight: 700">{{ feitas }} de 5 refeições</h2>
+        <p style="margin: 0; font-size: 14px; color: #A3ABB8">Proteína <strong style="color: #F2F4F7">{{ protFeita }} g</strong> de 165 g</p>
+      </div>
+      <div role="progressbar" aria-label="Proteína do dia" aria-valuemin="0" aria-valuemax="165" aria-valuenow="{{ protFeita }}" style="height: 10px; border-radius: 999px; background: #2A3340; overflow: hidden">
+        <div style="{{ barra }}"></div>
+      </div>
+    </section>
+
+    <sc-for list="{{ refeicoes }}" as="r" hint-placeholder-count="5">
+      <section style="{{ r.cartao }}">
+        <button type="button" aria-pressed="{{ r.pressed }}" aria-label="{{ r.rotulo }}" onClick="{{ r.toggle }}" style="{{ r.check }}">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+        </button>
+        <div style="flex: 1; min-width: 0">
+          <div style="display: flex; justify-content: space-between; gap: 8px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 700">{{ r.nome }} <span style="font-weight: 500; font-size: 13px; color: #A3ABB8">{{ r.hora }}</span></h2>
+            <p style="margin: 0; font-size: 13px; font-weight: 600; white-space: nowrap">{{ r.prot }} g prot.</p>
+          </div>
+          <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: #A3ABB8">{{ r.itens }}</p>
+          <sc-if value="{{ r.temNota }}" hint-placeholder-val="{{ false }}"><p style="margin: 4px 0 0; font-size: 12px; color: #7CC4FF">{{ r.nota }}</p></sc-if>
+        </div>
+      </section>
+    </sc-for>
+
+    <section aria-labelledby="troca-t" style="background: #161B22; border: 1px solid #232B36; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 id="troca-t" style="margin: 0; font-size: 16px; font-weight: 700">Trocar a proteína</h2>
+      <p style="margin: -4px 0 0; font-size: 13px; color: #A3ABB8">Cada opção dá cerca de 40–45 g de proteína</p>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+        <li style="padding: 8px 12px; border-radius: 999px; background: #1F2630; border: 1px solid #2A3340; font-size: 14px">150 g frango cozido</li>
+        <li style="padding: 8px 12px; border-radius: 999px; background: #1F2630; border: 1px solid #2A3340; font-size: 14px">200 g peixe branco</li>
+        <li style="padding: 8px 12px; border-radius: 999px; background: #1F2630; border: 1px solid #2A3340; font-size: 14px">3 ovos + 200 g claras</li>
+        <li style="padding: 8px 12px; border-radius: 999px; background: #1F2630; border: 1px solid #2A3340; font-size: 14px">350 g cottage</li>
+        <li style="padding: 8px 12px; border-radius: 999px; background: #1F2630; border: 1px solid #2A3340; font-size: 14px">1 lata grande de atum</li>
+      </ul>
+    </section>
+  </main>
+
+  <nav aria-label="Principal" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 8px 22px; border-top: 1px solid #232B36; background: #11151B">
+    <a href="Hoje.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; text-decoration: none; color: #A3ABB8; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Hoje</a>
+    <a href="Treino.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; text-decoration: none; color: #A3ABB8; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"></path></svg>Treino</a>
+    <a href="Cardapio.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; text-decoration: none; color: #C5F158; font-size: 12px; font-weight: 600">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3.5 3.5-3.5 7v3H17"></path></svg>Dieta</a>
+    <a href="Checkin.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; text-decoration: none; color: #A3ABB8; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 13l2 2 4-4"></path></svg>Check-in</a>
+    <a href="Progresso.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; text-decoration: none; color: #A3ABB8; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8"></path></svg>Progresso</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { feito: { cafe: true, almoco: true } };
+  }
+  renderVals() {
+    var self = this;
+    var feito = this.state.feito;
+    var lista = [
+      { id: 'cafe', nome: 'Café', hora: '6h30', prot: 49, itens: '200 g iogurte grego, 40 g aveia, frutas vermelhas, 1 scoop de whey', nota: '' },
+      { id: 'almoco', nome: 'Almoço', hora: '12h', prot: 56, itens: '150 g frango, 150 g arroz, 100 g feijão, salada, 1 col. azeite', nota: '' },
+      { id: 'pre', nome: 'Antes da corrida', hora: '16h30', prot: 7, itens: '2 fatias de pão com mel, 1 banana', nota: 'Extra de hoje: corrida de 10 km' },
+      { id: 'lanche', nome: 'Lanche', hora: '18h30', prot: 32, itens: '2 fatias de pão integral, 1 lata de atum, 1 maçã, 1 banana', nota: '' },
+      { id: 'jantar', nome: 'Jantar', hora: '20h', prot: 66, itens: '150 g carne magra, 250 g batata, 150 g arroz, legumes, iogurte natural', nota: 'Extra de hoje: +150 g de arroz' }
+    ];
+    var feitas = 0;
+    var prot = 0;
+    var refeicoes = lista.map(function (r) {
+      var on = !!feito[r.id];
+      if (on) { feitas += 1; prot += r.prot; }
+      return {
+        nome: r.nome, hora: r.hora, prot: r.prot, itens: r.itens, nota: r.nota, temNota: !!r.nota,
+        pressed: on ? 'true' : 'false',
+        rotulo: (on ? 'Desmarcar ' : 'Marcar como feito: ') + r.nome,
+        cartao: 'background: #161B22; border: 1px solid ' + (on ? '#3A4A22' : '#232B36') + '; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start;' + (on ? ' opacity: 0.85;' : ''),
+        check: 'flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; ' + (on ? 'background: #C5F158; color: #0E1116; border: 0;' : 'background: #1F2630; color: #A3ABB8; border: 1px solid #2A3340;'),
+        toggle: function () {
+          var novo = Object.assign({}, self.state.feito);
+          novo[r.id] = !novo[r.id];
+          self.setState({ feito: novo });
+        }
+      };
+    });
+    var pct = Math.min(100, Math.round(prot / 165 * 100));
+    return {
+      refeicoes: refeicoes,
+      feitas: feitas,
+      protFeita: prot,
+      barra: 'height: 100%; width: ' + pct + '%; background: #C5F158; border-radius: 999px'
+    };
+  }
+}
+</script>
+</body>
+</html>
