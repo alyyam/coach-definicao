@@ -1,17 +1,30 @@
 @import 'tailwindcss';
 
-/* Tokens do design (ver CLAUDE.md). Cada cor vira classes como
-   bg-fundo, bg-cartao, text-texto, text-secundario, bg-destaque. */
+/* Tokens do design (ver CLAUDE.md e docs/design/). Cada cor vira classes como
+   bg-fundo, bg-cartao, text-texto, text-secundario, bg-destaque, border-borda. */
 @theme {
+  /* Principais */
   --color-fundo: #0e1116;
   --color-cartao: #161b22;
   --color-texto: #f2f4f7;
   --color-secundario: #a3abb8;
   --color-destaque: #c5f158;
 
-  /* As fontes ainda não são carregadas; até lá, usa a fonte do sistema. */
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-titulo: 'Space Grotesk', system-ui, sans-serif;
+  /* Superfícies e contornos */
+  --color-fundo-barra: #11151b; /* barra de navegação de baixo */
+  --color-elevado: #1f2630; /* caixinhas dentro dos cartões */
+  --color-borda: #232b36; /* contorno dos cartões e da barra */
+  --color-borda-forte: #2a3340; /* contorno das caixinhas e etiquetas */
+  --color-destaque-claro: #ddf79a; /* destaque ao passar o dedo/mouse */
+
+  /* Macros */
+  --color-proteina: #c5f158;
+  --color-carbo: #7cc4ff;
+  --color-gordura: #ffb86b;
+
+  /* Fontes guardadas no app (pacotes @fontsource-variable, importados no main.tsx) */
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-titulo: 'Space Grotesk Variable', system-ui, sans-serif;
 }
 
 @layer base {
