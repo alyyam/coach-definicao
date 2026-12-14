@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { dataPorExtenso, diaISO } from './datas'
+import { dataPorExtenso, diaISO, diasEntre, somarDias } from './datas'
+
+describe('somarDias e diasEntre', () => {
+  it('soma e subtrai dias, virando mês e ano', () => {
+    expect(somarDias('2026-12-14', -6)).toBe('2026-12-08')
+    expect(somarDias('2026-12-28', 7)).toBe('2027-01-04')
+    expect(somarDias('2026-03-01', -1)).toBe('2026-02-28')
+  })
+
+  it('conta os dias entre duas datas', () => {
+    expect(diasEntre('2026-12-01', '2026-12-14')).toBe(13)
+    expect(diasEntre('2026-12-14', '2026-12-14')).toBe(0)
+  })
+})
 
 describe('diaISO', () => {
   it('usa o dia do aparelho, com zeros à esquerda', () => {

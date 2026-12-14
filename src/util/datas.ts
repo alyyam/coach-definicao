@@ -8,6 +8,21 @@ export function diaISO(data: Date = new Date()): string {
   return `${data.getFullYear()}-${doisDigitos(data.getMonth() + 1)}-${doisDigitos(data.getDate())}`
 }
 
+/**
+ * Soma (ou subtrai) dias a uma data AAAA-MM-DD. Faz a conta em UTC,
+ * só sobre a data, então não sofre com fuso nem horário de verão.
+ */
+export function somarDias(dia: string, dias: number): string {
+  const d = new Date(`${dia}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + dias)
+  return d.toISOString().slice(0, 10)
+}
+
+/** Dias entre duas datas AAAA-MM-DD (b − a). */
+export function diasEntre(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000)
+}
+
 /** Ex.: "Quinta, 10 de dezembro" (como no mockup da tela Hoje). */
 export function dataPorExtenso(data: Date = new Date()): string {
   const semana = data.toLocaleDateString('pt-BR', { weekday: 'long' }).replace('-feira', '')
