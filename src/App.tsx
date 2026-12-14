@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router'
 import { useSession } from './auth/useSession'
 import { BarraNavegacao } from './componentes/BarraNavegacao'
 import { supabase } from './lib/supabase'
+import { Checkin } from './telas/Checkin'
 import { Hoje } from './telas/Hoje'
 import { Login } from './telas/Login'
 import { Provisoria } from './telas/Provisoria'
@@ -30,7 +31,7 @@ function App() {
           <Route path="/" element={<Hoje userId={session.user.id} />} />
           <Route path="/treino" element={<Provisoria titulo="Treino" />} />
           <Route path="/dieta" element={<Provisoria titulo="Dieta" />} />
-          <Route path="/checkin" element={<Provisoria titulo="Check-in" />} />
+          <Route path="/checkin" element={<Checkin userId={session.user.id} />} />
           <Route
             path="/progresso"
             element={
