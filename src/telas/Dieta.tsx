@@ -7,6 +7,8 @@ import { explicarMeta, metaDoDia } from '../regras/metaDoDia'
 // Visual: docs/design/Cardapio.html
 
 const numero = (n: number) => n.toLocaleString('pt-BR')
+/** Gramas com até uma casa decimal: 58.7 → "58,7"; 197 → "197". */
+const gramas = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 })
 const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque'
 const cartao = 'rounded-[20px] border border-borda bg-cartao'
 
@@ -116,9 +118,11 @@ function Conteudo({
   const cardapio = ajustarCardapio(meta.kcal)
   // Só conta o que está no cardápio de hoje (ex.: uma ceia marcada antes de a meta mudar não conta).
   const refeicoesFeitas = cardapio.refeicoes.filter((r) => feitas.has(r.id))
-  const proteinaFeita = refeicoesFeitas.reduce((t, r) => t + r.proteinaG, 0)
-  const metaProteina = meta.proteinaG
-  const pct = Math.min(100, Math.round((proteinaFeita / metaProteina) * 100))
+  const proteinaFeita = Math.round(refeicoesFeitas.reduce((t, r) => t + r.proteinaG, 0) * 10) / 10
+  // 165 g é o MÍNIMO do plano (165–190 g), não um teto: passar dele está ok.
+  const minimoProteina = meta.proteinaG
+  const minimoAtingido = proteinaFeita >= minimoProteina
+  const pct = Math.min(100, Math.round((proteinaFeita / minimoProteina) * 100))
 
   async function alternar(r: Refeicao) {
     const marcar = !feitas.has(r.id)
@@ -152,20 +156,24 @@ function Conteudo({
             {refeicoesFeitas.length} de {cardapio.refeicoes.length} refeições
           </h2>
           <p className="text-sm text-secundario">
-            Proteína <strong className="text-texto">{proteinaFeita} g</strong> de {metaProteina} g
+            Proteína <strong className="text-texto">{gramas(proteinaFeita)} g</strong> · mínimo de{' '}
+            {gramas(minimoProteina)} g
           </p>
         </div>
         <div
           role="progressbar"
           aria-label="Proteína do dia"
           aria-valuemin={0}
-          aria-valuemax={metaProteina}
-          aria-valuenow={Math.min(proteinaFeita, metaProteina)}
-          aria-valuetext={`${proteinaFeita} gramas de ${metaProteina}`}
+          aria-valuemax={minimoProteina}
+          aria-valuenow={Math.min(proteinaFeita, minimoProteina)}
+          aria-valuetext={`${gramas(proteinaFeita)} gramas, ${
+            minimoAtingido ? 'mínimo atingido' : `mínimo de ${gramas(minimoProteina)}`
+          }`}
           className="h-2.5 overflow-hidden rounded-full bg-borda-forte"
         >
           <div className="h-full rounded-full bg-destaque" style={{ width: `${pct}%` }} />
         </div>
+        {minimoAtingido && <p className="text-[13px] font-semibold text-destaque">Mínimo atingido</p>}
         <p className="text-[13px] text-secundario">
           Cardápio ajustado: {numero(cardapio.totalKcal)} kcal · {explicarMeta(dados.config, dados.exercicioKcal)}
         </p>
@@ -218,7 +226,7 @@ function Conteudo({
                   {r.nome}{' '}
                   {r.hora && <span className="text-[13px] font-medium text-secundario">{r.hora}</span>}
                 </h2>
-                <p className="text-[13px] font-semibold whitespace-nowrap">{r.proteinaG} g prot.</p>
+                <p className="text-[13px] font-semibold whitespace-nowrap">{gramas(r.proteinaG)} g prot.</p>
               </div>
               <p className="mt-1 text-[13px] leading-snug text-secundario">
                 {r.itens.join(', ')} · {numero(r.kcal)} kcal
