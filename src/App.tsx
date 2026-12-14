@@ -6,6 +6,7 @@ import { Checkin } from './telas/Checkin'
 import { Hoje } from './telas/Hoje'
 import { Login } from './telas/Login'
 import { Provisoria } from './telas/Provisoria'
+import { Treino } from './telas/Treino'
 
 function App() {
   const { session, carregando } = useSession()
@@ -29,7 +30,7 @@ function App() {
       <main className="flex-1 px-[18px] pt-5 pb-3">
         <Routes>
           <Route path="/" element={<Hoje userId={session.user.id} />} />
-          <Route path="/treino" element={<Provisoria titulo="Treino" />} />
+          <Route path="/treino" element={<Treino userId={session.user.id} />} />
           <Route path="/dieta" element={<Provisoria titulo="Dieta" />} />
           <Route path="/checkin" element={<Checkin userId={session.user.id} />} />
           <Route
