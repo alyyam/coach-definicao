@@ -3,6 +3,7 @@ import { useSession } from './auth/useSession'
 import { BarraNavegacao } from './componentes/BarraNavegacao'
 import { supabase } from './lib/supabase'
 import { Checkin } from './telas/Checkin'
+import { Dieta } from './telas/Dieta'
 import { Hoje } from './telas/Hoje'
 import { Login } from './telas/Login'
 import { Provisoria } from './telas/Provisoria'
@@ -31,7 +32,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Hoje userId={session.user.id} />} />
           <Route path="/treino" element={<Treino userId={session.user.id} />} />
-          <Route path="/dieta" element={<Provisoria titulo="Dieta" />} />
+          <Route path="/dieta" element={<Dieta userId={session.user.id} />} />
           <Route path="/checkin" element={<Checkin userId={session.user.id} />} />
           <Route
             path="/progresso"
