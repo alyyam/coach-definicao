@@ -80,25 +80,28 @@ async function buscarProgresso(userId: string, semanas: Semanas): Promise<Estado
 
 /** Dados da tela Progresso para o período escolhido. */
 export function useDadosProgresso(userId: string, semanas: Semanas) {
-  const [resultado, setResultado] = useState<EstadoProgresso>({ estado: 'carregando' })
   const [tentativa, setTentativa] = useState(0)
+  // Cada busca é marcada com o período e a tentativa: ao trocar de período,
+  // a tela mostra "Carregando…" em vez dos números do período anterior.
+  const chave = `${userId}:${semanas}:${tentativa}`
+  const [resultado, setResultado] = useState<{ chave: string; valor: EstadoProgresso } | null>(null)
 
   useEffect(() => {
     let ativo = true
     buscarProgresso(userId, semanas)
-      .then((r) => ativo && setResultado(r))
-      .catch((e: unknown) =>
-        ativo && setResultado({ estado: 'erro', mensagem: e instanceof Error ? e.message : String(e) }),
+      .then((valor) => ativo && setResultado({ chave, valor }))
+      .catch(
+        (e: unknown) =>
+          ativo &&
+          setResultado({ chave, valor: { estado: 'erro', mensagem: e instanceof Error ? e.message : String(e) } }),
       )
     return () => {
       ativo = false
     }
-  }, [userId, semanas, tentativa])
+  }, [userId, semanas, chave])
 
-  const recarregar = useCallback(() => {
-    setResultado({ estado: 'carregando' })
-    setTentativa((t) => t + 1)
-  }, [])
+  const recarregar = useCallback(() => setTentativa((t) => t + 1), [])
 
-  return { ...resultado, recarregar }
+  const estado: EstadoProgresso = resultado?.chave === chave ? resultado.valor : { estado: 'carregando' }
+  return { ...estado, recarregar }
 }

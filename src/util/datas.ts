@@ -23,6 +23,12 @@ export function diasEntre(a: string, b: string): number {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000)
 }
 
+/** Data AAAA-MM-DD curta: "08/12". */
+export function dataCurta(dia: string): string {
+  const [, mes, d] = dia.split('-')
+  return `${d}/${mes}`
+}
+
 /** Ex.: "Quinta, 10 de dezembro" (como no mockup da tela Hoje). */
 export function dataPorExtenso(data: Date = new Date()): string {
   const semana = data.toLocaleDateString('pt-BR', { weekday: 'long' }).replace('-feira', '')

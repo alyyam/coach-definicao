@@ -1,12 +1,11 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { useSession } from './auth/useSession'
 import { BarraNavegacao } from './componentes/BarraNavegacao'
-import { supabase } from './lib/supabase'
 import { Checkin } from './telas/Checkin'
 import { Dieta } from './telas/Dieta'
 import { Hoje } from './telas/Hoje'
 import { Login } from './telas/Login'
-import { Provisoria } from './telas/Provisoria'
+import { Progresso } from './telas/Progresso'
 import { Treino } from './telas/Treino'
 
 function App() {
@@ -36,19 +35,7 @@ function App() {
           <Route path="/checkin" element={<Checkin userId={session.user.id} />} />
           <Route
             path="/progresso"
-            element={
-              <Provisoria titulo="Progresso">
-                {/* Provisório: nenhum mockup tem o "Sair"; fica aqui até decidirmos o lugar. */}
-                <p className="text-sm text-secundario">Você entrou como {session.user.email}</p>
-                <button
-                  type="button"
-                  onClick={() => supabase.auth.signOut()}
-                  className="min-h-11 self-start rounded-xl border border-borda-forte px-4 text-sm font-semibold text-texto hover:bg-elevado focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque"
-                >
-                  Sair
-                </button>
-              </Provisoria>
-            }
+            element={<Progresso userId={session.user.id} email={session.user.email} />}
           />
           {/* Endereço desconhecido volta para Hoje. */}
           <Route path="*" element={<Navigate to="/" replace />} />

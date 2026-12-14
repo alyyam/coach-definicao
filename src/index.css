@@ -17,6 +17,9 @@
   --color-borda-forte: #2a3340; /* contorno das caixinhas e etiquetas */
   --color-destaque-claro: #ddf79a; /* destaque ao passar o dedo/mouse */
 
+  /* Gráficos */
+  --color-ponto-grafico: #667080; /* pesagens diárias: 3,46:1 sobre o cartão (mockup: #5B6574, 2,93:1) */
+
   /* Macros */
   --color-proteina: #c5f158;
   --color-carbo: #7cc4ff;
