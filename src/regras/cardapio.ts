@@ -92,7 +92,13 @@ const KCAL_100G_ARROZ = 130
 const MAX_PORCOES_ARROZ = 3
 const KCAL_CEIA = 160
 const KCAL_METADE_ARROZ_ALMOCO = 98
-// Proteína do arroz não foi informada: os ajustes de arroz não mudam a proteína.
+/** Arroz branco cozido: 2,7 g de proteína por 100 g. */
+const PROTEINA_100G_ARROZ = 2.7
+/** Metade do arroz do almoço = 75 g a menos. */
+const PROTEINA_METADE_ARROZ_ALMOCO = 0.75 * PROTEINA_100G_ARROZ
+
+/** Uma casa decimal, sem resíduo de arredondamento (64,10000001 → 64,1). */
+const umaCasa = (n: number) => Math.round(n * 10) / 10
 
 export type CardapioDoDia = {
   refeicoes: Refeicao[]
@@ -135,6 +141,7 @@ export function ajustarCardapio(metaKcal: number): CardapioDoDia {
         ...r,
         itens: [...r.itens, `${gramas} g arroz cozido`],
         kcal: r.kcal + porcoes * KCAL_100G_ARROZ,
+        proteinaG: umaCasa(r.proteinaG + porcoes * PROTEINA_100G_ARROZ),
         nota: `Extra de hoje: +${gramas} g de arroz`,
       }))
     }
@@ -156,6 +163,7 @@ export function ajustarCardapio(metaKcal: number): CardapioDoDia {
         ...r,
         itens: r.itens.map((i) => (i === '150 g arroz cozido' ? '75 g arroz cozido' : i)),
         kcal: r.kcal - KCAL_METADE_ARROZ_ALMOCO,
+        proteinaG: umaCasa(r.proteinaG - PROTEINA_METADE_ARROZ_ALMOCO),
         nota: 'Hoje: metade do arroz',
       }))
       diferenca += KCAL_METADE_ARROZ_ALMOCO
@@ -165,7 +173,7 @@ export function ajustarCardapio(metaKcal: number): CardapioDoDia {
   return {
     refeicoes,
     totalKcal: somar(refeicoes, 'kcal'),
-    totalProteinaG: somar(refeicoes, 'proteinaG'),
+    totalProteinaG: umaCasa(somar(refeicoes, 'proteinaG')),
     aviso,
   }
 }

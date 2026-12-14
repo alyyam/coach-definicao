@@ -71,3 +71,32 @@ describe('ajustarCardapio', () => {
     expect(CARDAPIO_BASE.find((r) => r.id === 'jantar')?.itens).toHaveLength(4)
   })
 })
+
+describe('ajustarCardapio: proteína', () => {
+  it('cardápio base: 197 g', () => {
+    expect(ajustarCardapio(2235).totalProteinaG).toBe(197)
+  })
+
+  it('pré-treino tem 7 g', () => {
+    expect(refeicao(3000, 'pre_treino')?.proteinaG).toBe(7)
+  })
+
+  it('+100 g de arroz no jantar: +2,7 g (56 → 58,7)', () => {
+    expect(refeicao(2350, 'jantar')?.proteinaG).toBe(58.7)
+    expect(ajustarCardapio(2350).totalProteinaG).toBe(199.7)
+  })
+
+  it('+300 g de arroz no jantar: +8,1 g (56 → 64,1), sem resíduo de arredondamento', () => {
+    expect(refeicao(3000, 'jantar')?.proteinaG).toBe(64.1)
+    // 49 + 56 + 7 + 31 + 64,1 + 5
+    expect(ajustarCardapio(3000).totalProteinaG).toBe(212.1)
+  })
+
+  it('metade do arroz do almoço: −75 g de arroz, −2,0 g (56 → 54)', () => {
+    expect(refeicao(1950, 'almoco')?.proteinaG).toBe(54)
+  })
+
+  it('sem ceia: −5 g', () => {
+    expect(ajustarCardapio(2000).totalProteinaG).toBe(192)
+  })
+})
