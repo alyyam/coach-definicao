@@ -11,3 +11,16 @@ export function proximoTreino(ultimo: Treino | null): Treino {
   const posicao = SEQUENCIA.indexOf(ultimo)
   return SEQUENCIA[(posicao + 1) % SEQUENCIA.length]
 }
+
+/**
+ * Treino a mostrar na tela Treino.
+ * Se o último treino registrado foi HOJE, continua nele (para retomar o treino do dia);
+ * senão, é o próximo da sequência.
+ */
+export function treinoDeHoje(
+  ultimo: { treino: Treino; dia: string } | null,
+  hoje: string,
+): Treino {
+  if (ultimo && ultimo.dia === hoje) return ultimo.treino
+  return proximoTreino(ultimo?.treino ?? null)
+}
