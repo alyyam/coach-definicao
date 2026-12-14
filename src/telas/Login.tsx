@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { erroDeFormato, limparCodigo, mensagemDoErro } from '../auth/codigo'
+import { useRef, useState, type FormEvent } from 'react'
+import { mensagemErroEntrar, mensagemErroLink } from '../auth/senha'
 import { supabase } from '../lib/supabase'
 
-// Login sem senha em duas etapas:
-// 1. E-mail → o Supabase manda UM e-mail com o código e com o link.
-// 2. Código → verifyOtp. (O link continua valendo, para quem abre no computador.)
-// O código é o jeito que funciona no app instalado no iPhone, que não
-// divide o login com o Safari (onde o link abre).
+// Dois jeitos de entrar:
+// - Link por e-mail (signInWithOtp): bom no computador.
+// - E-mail + senha (signInWithPassword): bom no app instalado no iPhone,
+//   que não divide o login com o Safari (onde o link abre).
+// A senha é criada depois de entrar, na aba Progresso.
 
-type Etapa = 'email' | 'codigo'
+type Modo = 'link' | 'senha'
 
 const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque'
 const estiloCampo = (comErro: boolean) =>
@@ -16,182 +16,133 @@ const estiloCampo = (comErro: boolean) =>
     comErro ? 'border-red-400' : 'border-secundario/70'
   }`
 const botaoPrincipal = `mt-4 min-h-11 w-full rounded-xl bg-destaque px-4 font-semibold text-fundo transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70 ${foco}`
-const botaoSecundario = `min-h-11 rounded-xl px-3 text-sm font-semibold text-destaque hover:bg-elevado disabled:cursor-wait disabled:opacity-60 ${foco}`
+const botaoSecundario = `mt-3 min-h-11 w-full rounded-xl px-3 text-sm font-semibold text-destaque hover:bg-elevado ${foco}`
 
 export function Login() {
-  const [etapa, setEtapa] = useState<Etapa>('email')
+  const [modo, setModo] = useState<Modo>('link')
   const [email, setEmail] = useState('')
-  const [codigo, setCodigo] = useState('')
-  const [enviando, setEnviando] = useState(false)
-  const [verificando, setVerificando] = useState(false)
-  const [erroEmail, setErroEmail] = useState('')
-  const [erroCodigo, setErroCodigo] = useState('')
+  const [senha, setSenha] = useState('')
+  const [ocupado, setOcupado] = useState(false)
+  const [erro, setErro] = useState('')
   const [aviso, setAviso] = useState('')
-  const campoCodigo = useRef<HTMLInputElement>(null)
+  const campoSenha = useRef<HTMLInputElement>(null)
 
-  // Ao chegar na etapa do código, o cursor já vai para o campo.
-  useEffect(() => {
-    if (etapa === 'codigo') campoCodigo.current?.focus()
-  }, [etapa])
+  function trocarModo() {
+    setModo(modo === 'link' ? 'senha' : 'link')
+    setErro('')
+    setAviso('')
+    setSenha('')
+  }
 
-  /** Pede ao Supabase o e-mail com código e link. Devolve true se deu certo. */
-  async function pedirCodigo(): Promise<boolean> {
-    setEnviando(true)
+  async function enviarLink(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault()
+    setErro('')
+    setAviso('')
+    if (email.trim() === '') {
+      setErro('Digite seu e-mail.')
+      return
+    }
+    setOcupado(true)
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
       // O link do e-mail volta para o mesmo endereço em que o app está aberto.
       options: { emailRedirectTo: window.location.origin },
     })
-    setEnviando(false)
-    if (error) {
-      const msg = mensagemDoErro(error)
-      const texto = msg.startsWith('Muitas') ? msg : `Não deu para enviar o e-mail: ${error.message}`
-      if (etapa === 'email') setErroEmail(texto)
-      else setErroCodigo(texto)
-      return false
-    }
-    return true
+    setOcupado(false)
+    if (error) setErro(mensagemErroLink(error))
+    else setAviso(`Enviamos um link para ${email.trim()}. Abra o e-mail e toque em "Sign in".`)
   }
 
-  async function enviarEmail(evento: FormEvent<HTMLFormElement>) {
+  async function entrarComSenha(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
-    setErroEmail('')
-    if (await pedirCodigo()) {
-      setCodigo('')
-      setErroCodigo('')
-      setAviso('')
-      setEtapa('codigo')
-    }
-  }
-
-  async function verificarCodigo(evento: FormEvent<HTMLFormElement>) {
-    evento.preventDefault()
-    setAviso('')
-    const limpo = limparCodigo(codigo)
-    const formato = erroDeFormato(limpo)
-    if (formato) {
-      setErroCodigo(formato)
-      campoCodigo.current?.focus()
+    setErro('')
+    if (email.trim() === '' || senha === '') {
+      setErro('Digite seu e-mail e sua senha.')
       return
     }
-
-    setErroCodigo('')
-    setVerificando(true)
-    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: limpo, type: 'email' })
+    setOcupado(true)
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha })
     if (error) {
-      setErroCodigo(mensagemDoErro(error))
-      setVerificando(false)
-      campoCodigo.current?.focus()
+      setErro(mensagemErroEntrar(error))
+      setOcupado(false)
+      campoSenha.current?.focus()
     }
     // Deu certo: o useSession percebe a entrada e o app troca de tela sozinho.
   }
 
-  async function reenviar() {
-    setErroCodigo('')
-    setAviso('')
-    if (await pedirCodigo()) {
-      setCodigo('')
-      setAviso(`Enviamos um novo código para ${email.trim()}.`)
-      campoCodigo.current?.focus()
-    }
-  }
-
-  function trocarEmail() {
-    setEtapa('email')
-    setCodigo('')
-    setErroCodigo('')
-    setAviso('')
-  }
+  const idErro = erro ? 'login-erro' : undefined
 
   return (
     <main className="flex min-h-dvh items-center justify-center p-6">
       <section className="w-full max-w-sm rounded-2xl bg-cartao p-6 shadow-lg">
         <h1 className="font-titulo text-2xl font-bold">Coach de Definição</h1>
+        <p className="mt-2 text-secundario">
+          {modo === 'link'
+            ? 'Entre com seu e-mail. Vamos mandar um link de acesso.'
+            : 'Entre com seu e-mail e a senha que você criou.'}
+        </p>
 
-        {etapa === 'email' ? (
-          <>
-            <p className="mt-2 text-secundario">Entre com seu e-mail. Vamos mandar um código de acesso, sem senha.</p>
-            <form className="mt-6" onSubmit={enviarEmail} noValidate>
-              <label htmlFor="email" className="block text-sm font-medium">
-                E-mail
+        <form className="mt-6" onSubmit={modo === 'link' ? enviarLink : entrarComSenha} noValidate>
+          <label htmlFor="email" className="block text-sm font-medium">
+            E-mail
+          </label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            required
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              setErro('')
+            }}
+            aria-invalid={!!erro}
+            aria-describedby={idErro}
+            className={estiloCampo(!!erro)}
+            placeholder="voce@exemplo.com"
+          />
+
+          {modo === 'senha' && (
+            <>
+              <label htmlFor="senha" className="mt-4 block text-sm font-medium">
+                Senha
               </label>
               <input
-                id="email"
-                type="email"
-                autoComplete="email"
-                inputMode="email"
+                id="senha"
+                ref={campoSenha}
+                type="password"
+                autoComplete="current-password"
+                autoFocus
                 required
-                value={email}
+                value={senha}
                 onChange={(e) => {
-                  setEmail(e.target.value)
-                  setErroEmail('')
+                  setSenha(e.target.value)
+                  setErro('')
                 }}
-                aria-invalid={!!erroEmail}
-                aria-describedby={erroEmail ? 'email-erro' : undefined}
-                className={estiloCampo(!!erroEmail)}
-                placeholder="voce@exemplo.com"
+                aria-invalid={!!erro}
+                aria-describedby={idErro}
+                className={estiloCampo(!!erro)}
               />
-              {erroEmail && (
-                <p id="email-erro" role="alert" className="mt-2 text-sm text-red-300">
-                  {erroEmail}
-                </p>
-              )}
-              <button type="submit" disabled={enviando || email.trim() === ''} className={botaoPrincipal}>
-                {enviando ? 'Enviando…' : 'Enviar código'}
-              </button>
-            </form>
-          </>
-        ) : (
-          <>
-            <p className="mt-2 text-secundario">
-              Enviamos um e-mail para <strong className="break-all text-texto">{email.trim()}</strong>. Digite o
-              código que chegou. No computador, você também pode tocar no link do e-mail.
+            </>
+          )}
+
+          {erro && (
+            <p id="login-erro" role="alert" className="mt-2 text-sm text-red-300">
+              {erro}
             </p>
-            <form className="mt-6" onSubmit={verificarCodigo} noValidate>
-              <label htmlFor="codigo" className="block text-sm font-medium">
-                Código do e-mail
-              </label>
-              <input
-                id="codigo"
-                ref={campoCodigo}
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={14}
-                value={codigo}
-                onChange={(e) => {
-                  setCodigo(e.target.value)
-                  setErroCodigo('')
-                }}
-                aria-invalid={!!erroCodigo}
-                aria-describedby={erroCodigo ? 'codigo-dica codigo-erro' : 'codigo-dica'}
-                className={`${estiloCampo(!!erroCodigo)} text-center font-titulo text-2xl font-semibold tracking-[0.3em]`}
-              />
-              <p id="codigo-dica" className="mt-1.5 text-xs text-secundario">
-                Só os números. O código vale por pouco tempo.
-              </p>
-              {erroCodigo && (
-                <p id="codigo-erro" role="alert" className="mt-2 text-sm text-red-300">
-                  {erroCodigo}
-                </p>
-              )}
-              <button type="submit" disabled={verificando} className={botaoPrincipal}>
-                {verificando ? 'Entrando…' : 'Entrar'}
-              </button>
-            </form>
+          )}
 
-            <div className="mt-3 flex flex-wrap justify-between gap-2">
-              <button type="button" onClick={reenviar} disabled={enviando} className={botaoSecundario}>
-                {enviando ? 'Reenviando…' : 'Reenviar código'}
-              </button>
-              <button type="button" onClick={trocarEmail} className={botaoSecundario}>
-                Usar outro e-mail
-              </button>
-            </div>
-          </>
-        )}
+          <button type="submit" disabled={ocupado} className={botaoPrincipal}>
+            {modo === 'link' ? (ocupado ? 'Enviando…' : 'Enviar link') : ocupado ? 'Entrando…' : 'Entrar'}
+          </button>
+        </form>
 
-        {/* Avisos que não são erro (ex.: código reenviado): o leitor de tela anuncia. */}
+        <button type="button" onClick={trocarModo} className={botaoSecundario}>
+          {modo === 'link' ? 'Entrar com senha' : 'Receber link por e-mail'}
+        </button>
+
+        {/* Avisos que não são erro (ex.: link enviado): o leitor de tela anuncia. */}
         <div role="status" aria-live="polite" className="mt-3 min-h-5 text-sm text-destaque">
           {aviso}
         </div>

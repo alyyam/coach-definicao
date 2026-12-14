@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { GraficoPeso, type PontoPeso } from '../componentes/GraficoPeso'
+import { TrocarSenha } from '../componentes/TrocarSenha'
 import { useDadosProgresso, type DadosProgresso, type Semanas } from '../dados/progresso'
 import { supabase } from '../lib/supabase'
 import { rotuloDaFase } from '../regras/fases'
@@ -70,6 +71,8 @@ export function Progresso({ userId, email }: { userId: string; email: string | u
       )}
 
       {progresso.estado === 'pronto' && <Conteudo dados={progresso.dados} semanas={semanas} />}
+
+      <TrocarSenha email={email ?? ''} />
 
       {/* Provisório: nenhum mockup tem o "Sair"; fica aqui até decidirmos o lugar. */}
       <div className="mt-4 flex flex-col gap-2 border-t border-borda pt-4">
